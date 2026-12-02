@@ -16,148 +16,248 @@
 {"@context":"https://schema.org","@type":"Optician","name":"Ótica Mega Vision","url":"https://oticamegavision.com/","telephone":"+55 11 4382-5884","image":"https://oticamegavision.com/wp-content/uploads/2026/01/polotno-2-scaled-e1769218627101-1024x469.png","address":{"@type":"PostalAddress","streetAddress":"Rua Vera, 16","addressLocality":"Barueri","addressRegion":"SP","postalCode":"06436-020","addressCountry":"BR"},"areaServed":["Barueri","Caucaia do Alto","Vargem Grande Paulista"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"15:00"}],"sameAs":["https://instagram.com/megavisionotica","https://facebook.com/megavisionotica"]}
 </script>
 <style>
-:root{--laranja:#FE4F00;--amarelo:#F8D902;--ambar:#FFAA00;--preto:#181818;--cinza:#666;--borda:#ececec;--verde:#25D366}
+
+:root{
+  --laranja:#FE4F00; --amarelo:#F8D902; --ambar:#FFAA00;
+  --preto:#181818; --cinza:#5f6672; --borda:#e8ebef; --verde:#25D366;
+  --suave:#f6f7f9; --sombra:0 10px 30px rgba(24,24,24,.08);
+  --sombra-hover:0 18px 40px rgba(24,24,24,.14);
+  --raio:16px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--preto);background:#fff;line-height:1.5}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+     color:var(--preto);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
 img{display:block;max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+::selection{background:var(--laranja);color:#fff}
 .container{width:min(1180px,94%);margin:auto}
+section[id]{scroll-margin-top:96px}
 
-/* Topo */
-.topbar{background:var(--laranja);color:#fff;position:sticky;top:0;z-index:60}
-.topbar .row{display:flex;align-items:center;gap:18px;min-height:76px}
-.logo img{height:56px;width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
-.nav{display:flex;gap:18px;align-items:center;flex:1;justify-content:center;font-size:.9rem;font-weight:700}
-.nav a{padding:6px 2px;border-bottom:2px solid transparent}
-.nav a:hover,.nav a.ativo{border-color:#fff}
-.top-actions{display:flex;align-items:center;gap:12px}
-.btn-wa{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:#fff;border-radius:7px;padding:10px 13px;font-weight:700;font-size:.85rem;white-space:nowrap}
-.btn-wa b{display:block;font-size:.72rem;font-weight:500;opacity:.95}
-.menu-btn{display:none;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:7px;padding:9px 12px;font-size:1.2rem;cursor:pointer}
-.ybar{height:6px;background:linear-gradient(90deg,var(--amarelo),var(--ambar))}
+/* ---------- Topo ---------- */
+.topbar{background:linear-gradient(100deg,#FE4F00 0%,#F05A00 55%,#E34E00 100%);color:#fff;
+        position:sticky;top:0;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.topbar .row{display:flex;align-items:center;gap:20px;min-height:74px}
+.logo img{height:52px;width:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18));transition:transform .25s}
+.logo:hover img{transform:scale(1.03)}
+.nav{display:flex;gap:22px;align-items:center;flex:1;justify-content:center;
+     font-size:.82rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.nav a{padding:8px 2px;border-bottom:2px solid transparent;opacity:.92;transition:.2s}
+.nav a:hover,.nav a.ativo{opacity:1;border-color:#fff}
+.top-actions{display:flex;align-items:center;gap:10px}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;background:var(--verde);color:#fff;
+        border-radius:10px;padding:11px 16px;font-weight:800;font-size:.85rem;white-space:nowrap;
+        box-shadow:0 6px 18px rgba(37,211,102,.28);transition:transform .2s,box-shadow .2s}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.38)}
+.btn-wa svg{width:19px;height:19px;flex:none}
+.btn-wa b{display:block;font-size:.7rem;font-weight:500;opacity:.95}
+.menu-btn{display:none;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+          color:#fff;border-radius:10px;padding:9px 13px;font-size:1.2rem;cursor:pointer}
+.ybar{height:5px;background:linear-gradient(90deg,var(--amarelo),var(--ambar))}
 
-/* Banners */
-.hero{padding:18px 0 8px;background:#fff}
-.sec-title{font-size:1.15rem;font-weight:800;margin:18px 0 10px}
+/* ---------- Títulos de seção ---------- */
+.sec-title{font-size:1.5rem;font-weight:850;letter-spacing:-.02em;margin:6px 0 20px;
+           display:flex;align-items:center;gap:12px;line-height:1.25}
+.sec-title::before{content:"";width:6px;height:28px;border-radius:4px;
+                   background:linear-gradient(180deg,var(--amarelo),var(--laranja));flex:none}
+
+/* ---------- Carrossel / banners ---------- */
+.hero{padding:30px 0 12px;background:#fff}
 .carousel{position:relative}
-.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 calc((100% - (var(--bp,2) - 1)*12px)/var(--bp,2));scroll-snap-align:start}
-.slide img{width:100%;height:auto;border-radius:6px}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#333;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.3rem;cursor:pointer;z-index:2}
-.arrow.left{left:-8px}.arrow.right{right:-8px}
-.dots{display:flex;gap:7px;justify-content:center;margin-top:10px}
-.dot{width:9px;height:9px;border-radius:50%;background:#ddd;border:0;cursor:pointer}
-.dot.on{background:var(--laranja);width:22px;border-radius:6px}
+.slide{flex:0 0 calc((100% - (var(--bp,2) - 1)*16px)/var(--bp,2));scroll-snap-align:start}
+.slide img{width:100%;height:auto;border-radius:var(--raio);box-shadow:var(--sombra);transition:transform .3s,box-shadow .3s}
+.slide img:hover{transform:translateY(-3px);box-shadow:var(--sombra-hover)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+       border:1px solid var(--borda);background:#fff;color:var(--laranja);box-shadow:var(--sombra);
+       font-size:1.5rem;line-height:1;cursor:pointer;z-index:2;transition:.2s}
+.arrow:hover{background:var(--laranja);color:#fff;transform:translateY(-50%) scale(1.08)}
+.arrow.left{left:-10px}.arrow.right{right:-10px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.dot{width:9px;height:9px;border-radius:99px;background:#d9dde2;border:0;cursor:pointer;transition:.2s}
+.dot.on{background:var(--laranja);width:26px}
+.dot:hover{background:var(--ambar)}
 
-/* Coleções */
-.collections{padding:26px 0}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.grid4 figure{border:1px solid var(--borda);border-radius:8px;overflow:hidden;background:#fff}
-.grid4 img{width:100%;height:auto}
-.grid4 figcaption{padding:9px 11px;font-size:.82rem;font-weight:700}
+/* ---------- Coleções ---------- */
+.collections{padding:28px 0 40px;background:#fff}
+.col-row{display:grid;grid-template-columns:repeat(var(--col-cols,4),1fr);gap:16px;margin-bottom:16px}
+.col-row figure,.grid4 figure{border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;
+        background:#fff;box-shadow:var(--sombra);transition:transform .25s,box-shadow .25s}
+.col-row figure:hover,.grid4 figure:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+.col-row img,.grid4 img{width:100%;height:auto}
+.col-row figcaption,.grid4 figcaption{padding:11px 14px;font-size:.84rem;font-weight:750;
+        border-top:1px solid #f1f2f4;color:var(--preto)}
 .grid4{display:block}
-.col-row{display:grid;grid-template-columns:repeat(var(--col-cols,4),1fr);gap:12px;margin-bottom:12px}
-.mini{border:0;border-radius:5px;background:#f0f0f0;padding:4px 6px;cursor:pointer;font-size:.72rem}
+.mini{border:0;border-radius:6px;background:#f0f0f0;padding:4px 6px;cursor:pointer;font-size:.72rem}
 .mini.del{background:#ffe3e3;color:#b00}
 
-/* Serviços */
-.services{padding:30px 0;background:#fffdf8}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:20px}
+/* ---------- Serviços ---------- */
+.services{padding:46px 0;background:linear-gradient(180deg,#fff9f3 0%,#fffdf9 100%)}
 .services .sec-title{display:flex;align-items:center;gap:12px}
-.services .sec-logo{display:inline-flex;background:#fff;border:1px solid var(--borda);border-radius:9px;padding:3px 10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.services .sec-logo img{height:34px;width:auto;filter:none}
-.card .ico{width:44px;height:44px;border-radius:11px;background:#fff1e8;color:var(--laranja);display:grid;place-items:center;margin-bottom:12px}
-.card .ico svg{width:24px;height:24px}
-.card h3{font-size:1rem;margin-bottom:5px}
-.card p{color:var(--cinza);font-size:.88rem}
+.services .sec-logo{display:inline-flex;background:#fff;border:1px solid var(--borda);border-radius:10px;
+        padding:4px 11px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.services .sec-logo img{height:32px;width:auto;filter:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:24px;
+      box-shadow:var(--sombra);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sombra-hover);border-color:#ffd8c2}
+.card .ico{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#fff0e6,#ffe1cf);
+           color:var(--laranja);display:grid;place-items:center;margin-bottom:16px}
+.card .ico svg{width:26px;height:26px}
+.card h3{font-size:1.05rem;margin-bottom:7px;font-weight:800}
+.card p{color:var(--cinza);font-size:.9rem;line-height:1.6}
 
-/* Unidades */
-.units{padding:34px 0}
-.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.unit{border:1px solid var(--borda);border-top:5px solid var(--laranja);border-radius:12px;padding:22px}
-.unit h3{margin-bottom:8px}
-.unit p{color:var(--cinza);font-size:.93rem;margin-bottom:4px}
-.unit .b{color:var(--preto);font-weight:700}
-.unit .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;padding:10px 16px;font-weight:700;font-size:.88rem}
-.btn-o{background:var(--laranja);color:#fff}
-.btn-k{border:2px solid var(--preto)}
+/* ---------- Unidades ---------- */
+.units{padding:50px 0}
+.unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.unit{border:1px solid var(--borda);border-top:5px solid var(--laranja);border-radius:var(--raio);
+      padding:26px;background:#fff;box-shadow:var(--sombra);transition:transform .25s,box-shadow .25s}
+.unit:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+.unit h3{margin-bottom:12px;font-size:1.25rem;font-weight:850;display:flex;align-items:center;gap:9px}
+.unit h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--laranja)}
+.unit p{color:var(--cinza);font-size:.95rem;margin-bottom:6px}
+.unit .b{color:var(--preto);font-weight:750}
+.unit .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:11px 18px;
+     font-weight:800;font-size:.88rem;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-o{background:var(--laranja);color:#fff;box-shadow:0 6px 16px rgba(254,79,0,.25)}
+.btn-o:hover{box-shadow:0 10px 22px rgba(254,79,0,.35)}
+.btn-k{border:2px solid var(--preto);color:var(--preto)}
+.btn-k:hover{background:var(--preto);color:#fff}
 
-/* Instagram */
-.insta{padding:30px 0;background:#fffdf8}
-.insta-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.insta-head h2{font-size:1.15rem}
-.insta-head a{color:var(--laranja);font-weight:700}
-.insta-grid{display:grid;grid-template-columns:repeat(var(--ig-cols,3),1fr);gap:var(--ig-gap,10px);justify-items:center}
-.insta-grid img{width:var(--ig-size,100%);aspect-ratio:var(--ig-ratio,1);object-fit:cover;border-radius:var(--ig-radius,10px)}
+/* ---------- Instagram ---------- */
+.insta{padding:34px 0;background:#fffdf8}
+.insta-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.insta-head h2{font-size:1.4rem;font-weight:850}
+.insta-head a{color:var(--laranja);font-weight:800}
 #tiFeed{margin-top:12px}
+.mv-feed-section{width:100%;padding:44px 16px 48px;box-sizing:border-box;background:#fffdf8}
+.mv-feed-header{max-width:1280px;margin:0 auto 24px auto;display:flex;justify-content:space-between;
+                align-items:center;flex-wrap:wrap;gap:14px}
+.mv-feed-header h2{margin:0;font-size:1.7rem;font-weight:850;letter-spacing:-.02em;color:var(--preto)}
+.mv-feed-follow{background:var(--laranja);color:#fff;padding:11px 22px;border-radius:10px;
+                text-decoration:none;font-weight:800;font-size:.92rem;transition:.2s;
+                box-shadow:0 6px 16px rgba(254,79,0,.22)}
+.mv-feed-follow:hover{transform:translateY(-2px);background:#e64800}
+.ti-widget{max-width:1280px;margin:0 auto}
+.ti-feed-widget .ti-layout-item{border-radius:12px;overflow:hidden}
 
-/* Rodapé */
-.footer{background:var(--laranja);color:#fff;padding:44px 0 0;border-top:5px solid var(--amarelo)}
-.fgrid{display:grid;grid-template-columns:1.35fr 1fr 1.2fr 1fr;gap:28px;align-items:start;text-align:left}
+/* ---------- Rodapé ---------- */
+.footer{background:linear-gradient(120deg,#FE4F00,#EA4C00);color:#fff;padding:54px 0 0;
+        border-top:5px solid var(--amarelo)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:32px;align-items:start;text-align:left}
 .footer .brand-logo{display:inline-block;background:transparent;border-radius:0;padding:0}
-.footer .brand-logo img{height:56px;width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.15))}
-.footer .fdesc{color:rgba(255,255,255,.92);font-size:.86rem;margin-top:14px;max-width:290px;line-height:1.6}
-.footer h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo);margin-bottom:14px}
-.footer a,.footer p{display:block;color:rgba(255,255,255,.95);font-size:.86rem;margin-bottom:9px;line-height:1.5}
+.footer .brand-logo img{height:58px;width:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.18))}
+.footer .fdesc{color:rgba(255,255,255,.94);font-size:.9rem;margin-top:16px;max-width:320px;line-height:1.7}
+.footer h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amarelo);
+           margin-bottom:16px;font-weight:850}
+.footer a,.footer p{display:block;color:rgba(255,255,255,.96);font-size:.88rem;margin-bottom:10px;line-height:1.55}
 .footer a:hover{color:#fff;text-decoration:underline}
-.footer .socials{display:flex;gap:9px;margin-top:8px}
-.footer .socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;margin:0}
-.footer .socials a:hover{background:#fff;color:var(--laranja);text-decoration:none}
+.footer .socials{display:flex;gap:10px;margin-top:10px}
+.footer .socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);
+                   color:#fff;display:grid;place-items:center;margin:0;transition:.2s}
+.footer .socials a:hover{background:#fff;color:var(--laranja);transform:translateY(-2px)}
 .footer .socials svg{width:17px;height:17px;fill:currentColor}
 .footer .socials a[aria-label="Instagram"] svg{width:22px;height:22px}
-.footer .btn-wa{margin-top:8px;font-size:.8rem;background:#fff;color:var(--laranja);border:1px solid rgba(255,255,255,.4)}
-.fbottom{background:#E04500;color:rgba(255,255,255,.9);text-align:center;padding:15px;margin-top:36px;font-size:.8rem;border-top:1px solid rgba(255,255,255,.25)}
-.wa-fixed{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:70}
-@media(max-width:900px){
-  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--laranja);flex-direction:column;padding:12px 4%;align-items:stretch}
+.footer .btn-wa{margin-top:10px;font-size:.82rem;background:#fff;color:var(--laranja);
+                border:1px solid rgba(255,255,255,.5)}
+.fbottom{background:#D94500;color:rgba(255,255,255,.92);text-align:center;padding:16px;margin-top:44px;
+         font-size:.82rem;border-top:1px solid rgba(255,255,255,.22)}
+.wa-fixed{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;
+          background:var(--verde);color:#fff;display:grid;place-items:center;
+          box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:70;transition:.2s}
+.wa-fixed:hover{transform:scale(1.08)}
+.wa-fixed svg{width:28px;height:28px}
+
+/* ---------- Responsivo ---------- */
+@media(max-width:980px){
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--laranja);
+       flex-direction:column;padding:14px 4%;align-items:stretch;gap:4px;box-shadow:0 12px 24px rgba(0,0,0,.15)}
   .nav.open{display:flex}
   .menu-btn{display:block}
-  .topbar .row{min-height:62px}
-  .logo img{height:42px}
+  .topbar .row{min-height:66px}
+  .logo img{height:44px}
   .slide{flex-basis:100%}
-  .col-row,.grid4,.cards,.unit-grid,.fgrid{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .unit-grid,.fgrid{grid-template-columns:1fr 1fr}
+  .col-row{grid-template-columns:repeat(2,1fr)}
   .arrow.left{left:2px}.arrow.right{right:2px}
 }
-@media(max-width:560px){.col-row,.grid4,.cards,.unit-grid,.fgrid{grid-template-columns:1fr}}
+/* ---------- Widget do Instagram (CSS próprio, sem depender do link do site) ---------- */
+.ti-widget{width:100%;margin:0 auto}
+.ti-header{display:flex;justify-content:center;margin-bottom:26px}
+.ti-widget-header{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;
+                  background:#fff;border:1px solid var(--borda);border-radius:var(--raio);
+                  padding:18px 24px;box-shadow:var(--sombra);width:100%}
+.ti-profile{display:flex;align-items:center;gap:12px}
+.ti-profile-image{display:none!important}
+.ti-profile-details{text-align:left}
+.ti-username{font-weight:850;font-size:1.05rem}
+.ti-header-numbers{display:flex;gap:22px}
+.ti-number{text-align:center;font-size:.78rem;color:var(--cinza);line-height:1.3}
+.ti-number .ti-value{font-weight:850;font-size:1.05rem;color:var(--preto);display:block}
+.ti-header-btn{margin-left:auto}
+.ti-header-btn .ti-btn{display:inline-flex;align-items:center;gap:8px;background:var(--laranja);
+                       color:#fff;border-radius:10px;padding:10px 18px;font-weight:800;font-size:.85rem;
+                       box-shadow:0 6px 16px rgba(254,79,0,.22)}
+.ti-header-btn .ti-btn:hover{background:#e64800}
+.ti-widget-layout{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.ti-layout-item{width:100%!important;min-width:0!important}
+.ti-layout-item:nth-child(n+13){display:none}
+.ti-widget-card{width:100%;background:#fff;border:1px solid var(--borda);border-radius:14px;
+                overflow:hidden;box-shadow:var(--sombra);transition:transform .25s,box-shadow .25s}
+.ti-widget-card:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+.ti-card-media{position:relative}
+.ti-slider-item{display:none}
+.ti-slider-item:first-child{display:block}
+.ti-slider-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ti-media-icon{display:none}
+.ti-nav-arrow,.ti-slider-nav{display:none!important}
+.ti-card-content{padding:14px 16px;font-family:inherit}
+.ti-post-text,.ti-card-description{font-size:.86rem;color:var(--cinza);line-height:1.6;
+                  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ti-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;
+                padding:10px 16px;border-top:1px solid #f2f3f5;font-size:.8rem;color:var(--cinza)}
+.ti-widget-footer{text-align:center;margin-top:24px;font-size:.8rem;color:var(--cinza)}
 
-/* PAINEL DE PERSONALIZAÇÃO */
-#themeToggle{position:fixed;left:16px;bottom:16px;z-index:200;background:#181818;color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3)}
-#themePanel{position:fixed;right:0;top:0;bottom:0;width:min(390px,94vw);background:#fff;z-index:210;box-shadow:-8px 0 30px rgba(0,0,0,.25);overflow-y:auto;transform:translateX(105%);transition:.25s;padding:18px;font-size:14px}
-#themePanel.open{transform:none}
-#themePanel h2{font-size:1.1rem;margin-bottom:4px}
-#themePanel .grp{border-top:1px solid #eee;padding:14px 0}
-#themePanel h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:#FE4F00;margin-bottom:10px}
-#themePanel label{display:block;font-weight:700;font-size:.8rem;margin:10px 0 4px}
-#themePanel input[type=text]{width:100%;padding:9px;border:1px solid #ddd;border-radius:7px;font:inherit}
-#themePanel .imgs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-#themePanel .imgs label{margin:0}
-#themePanel .imgs input{display:block;width:100%;font-size:.72rem;margin-top:4px}
-#themePanel .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-#themePanel .acts button{padding:10px;border:0;border-radius:7px;font-weight:700;cursor:pointer;background:#181818;color:#fff}
-#themePanel .acts button.alt{background:#f2f2f2;color:#181818}
-#themePanel .close{float:right;background:none;border:0;font-size:1.3rem;cursor:pointer}
+@media(max-width:980px){
+  .ti-widget-layout{grid-template-columns:repeat(3,1fr)}
+  .ti-layout-item:nth-child(n+10){display:none}
+}
+@media(max-width:600px){
+  .topbar .row{min-height:60px;gap:10px}
+  .logo img{height:38px}
+  .topbar .btn-wa{padding:9px 11px;font-size:.78rem;gap:6px;border-radius:9px}
+  .topbar .btn-wa svg{width:17px;height:17px}
+  .nav.open a{padding:12px 2px}
+  .sec-title{font-size:1.25rem;margin:4px 0 16px}
+  .hero{padding:20px 0 8px}
+  .slide img{border-radius:12px}
+  .arrow{width:40px;height:40px}
+  .collections,.services,.units{padding:28px 0}
+  .cards,.unit-grid,.col-row,.fgrid{grid-template-columns:1fr}
+  .card,.unit{padding:20px}
+  .unit .acts .btn{flex:1 1 auto;min-height:46px}
+  .mv-feed-section{padding:30px 12px}
+  .mv-feed-header h2{font-size:1.35rem}
+  .mv-feed-follow{width:100%;text-align:center;justify-content:center;box-sizing:border-box}
+  .ti-widget-header{padding:16px;gap:14px}
+  .ti-header-numbers{gap:14px}
+  .ti-widget-layout{grid-template-columns:repeat(2,1fr)}
+  .ti-layout-item:nth-child(n+9){display:none}
+  .footer{padding:30px 0 34px}
+  .fgrid{display:flex;justify-content:center;align-items:center}
+  .fgrid>div:not(:first-child){display:none}
+  .footer .fdesc{display:none}
+  .footer .brand-logo img{height:52px}
+  .footer .socials{justify-content:center;margin-top:18px}
+  .fbottom{display:none}
+  .wa-fixed{right:14px;bottom:14px;width:50px;height:50px}
+}
 
-
-
-/* Feed Instagram */
-.mv-feed-section{width:100%;padding:32px 16px;box-sizing:border-box;background:#ffffff;font-family:sans-serif}
-.mv-feed-header{max-width:1280px;margin:0 auto 24px auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.mv-feed-header h2{margin:0;font-size:1.5rem;color:#111111}
-.mv-feed-follow{background:#ff6f00;color:#ffffff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .2s ease}
-.mv-feed-follow:hover{background:#e65100}
-.mv-feed-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.mv-feed-card{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#f4f4f4;box-shadow:0 2px 8px rgba(0,0,0,.08);text-decoration:none}
-.mv-feed-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.mv-feed-card:hover img{transform:scale(1.03)}
-.mv-feed-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:.75rem;padding:4px 8px;border-radius:4px;font-weight:600}
-.mv-feed-more-wrap{text-align:center;margin-top:24px}
-.mv-feed-more-btn{background:#111;color:#fff;border:0;padding:12px 24px;border-radius:6px;font-size:.95rem;font-weight:600;cursor:pointer}
-@media(max-width:992px){.mv-feed-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.mv-feed-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -209,7 +309,6 @@ img{display:block;max-width:100%}
     <a class="mv-feed-follow" href="https://www.instagram.com/megavisionotica/" target="_blank" rel="noopener noreferrer">Seguir no Instagram</a>
   </div>
 
-  <link rel="stylesheet" href="https://oticamegavision.com/wp-content/uploads/trustindex-feed-instagram-widget.css?ver=1769262165">
   <div id="trustindex-feed-container-instagram-9469790bff4ed62"></div><div data-source="Instagram" data-widget-type="social" data-layout="grid" data-col="3" data-style="custom-style" data-click="lightbox" data-wkey="feed-instagram" class="ti-widget ti-feed-widget" data-widget-width="xs" style=""><div data-header-type="3" data-header-switch="false" class="ti-header"><div data-id="Instagram|24359893136983742" class="ti-widget-header ti-active" data-source="Instagram"><div class="ti-profile"><div class="ti-profile-image" style="display: none;"><img src="https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/482134472_8643233525778528_2867458666997737720_n.jpg?stp=dst-jpg_s206x206_tt6&amp;_nc_cat=105&amp;ccb=7-5&amp;_nc_sid=bf7eb4&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&amp;_nc_ohc=Kgw2b63_-VMQ7kNvwFisPFa&amp;_nc_oc=Adl_BXjPq8yzLJvktRBBF90JJjq1Ewarpn5ztFbz6dDEY0RejvFEhx47r4fmc7Jg_30&amp;_nc_zt=24&amp;_nc_ht=scontent-iad3-2.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQEm_xTxiiPPHvQ-PQV7frB-CF2yv4D8FF_2MViI5Mre_9NxfX1sdfs5ukpWWT87FKBU9g-qU_18lw&amp;oh=00_Afp_SD0J60LCxY2jHYr3F9jlvipC41jykNbGt9McrhT7YQ&amp;oe=697E3E67" alt="Instagram avatar image" onerror="this.parentElement.style.display = &quot;none&quot;;"></div><div data-show-username="true" data-show-full-name="false" class="ti-profile-details"><div data-target="profile-switch" class="ti-name"><div class="ti-username">megavisionotica</div></div></div><div class="ti-header-numbers"><div data-num-of="posts" class="ti-number"><div class="ti-value">66</div><div>postagens</div></div><div data-num-of="followers" class="ti-number"><div class="ti-value">1.7 mil</div><div>seguidores</div></div></div></div><div class="ti-header-btn"><a href="https://www.instagram.com/megavisionotica" target="_blank" rel="nofollow" class="ti-btn"><i class="ti-icon"></i>Seguir</a></div></div></div><div class="ti-widget-body"><div class="ti-layout-container"><div class="ti-widget-layout"><div class="ti-layout-item"><article data-source="Instagram" data-card-type="1" data-media-type="slider" data-post-id="18067738859132592" data-url="https://www.instagram.com/p/DM74hfbRU6B/" data-card-align="top" data-card-ratio="portrait" class="ti-widget-card"><div class="ti-card-body"><div class="ti-card-media"><div class="ti-media-icon ti-photos-icon"></div><div data-behaviour="slide" data-target="widget-card" class="ti-card-slider"><div class="ti-slider-item" style=""><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/0s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/1s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/2s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/3s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/4s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/5s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/6s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/7s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/8s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/9s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/10s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed image, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/11s.webp"></div><div class="ti-slider-item"><img alt="Trustindex feed video, shared by megavisionotica on Instagram on August 04, 2025." src="https://cdn.trustindex.io/feed/Instagram/43/bd/43bd147d08978b08d8ad93f3ae2bd781c4a80b8b/12s.webp"></div></div><nav aria-label="Trustindex Feed arrow control" data-arrow-type="1" class="ti-nav-arrow"><div style="visibility:hidden;" class="ti-arrow-prev"></div><div class="ti-arrow-next"></div></nav><div class="ti-image-counter">1/13</div></div><div class="ti-post-content"><div class="ti-card-header"><div class="ti-profile-image" style="display: none;"><img src="https://scontent-iad3-2.cdninstagram.com/v/t51.2885-19/482134472_8643233525778528_2867458666997737720_n.jpg?stp=dst-jpg_s206x206_tt6&amp;_nc_cat=105&amp;ccb=7-5&amp;_nc_sid=bf7eb4&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&amp;_nc_ohc=Kgw2b63_-VMQ7kNvwFisPFa&amp;_nc_oc=Adl_BXjPq8yzLJvktRBBF90JJjq1Ewarpn5ztFbz6dDEY0RejvFEhx47r4fmc7Jg_30&amp;_nc_zt=24&amp;_nc_ht=scontent-iad3-2.cdninstagram.com&amp;edm=AP4hL3IEAAAA&amp;_nc_tpa=Q5bMBQEm_xTxiiPPHvQ-PQV7frB-CF2yv4D8FF_2MViI5Mre_9NxfX1sdfs5ukpWWT87FKBU9g-qU_18lw&amp;oh=00_Afp_SD0J60LCxY2jHYr3F9jlvipC41jykNbGt9McrhT7YQ&amp;oe=697E3E67" alt="Instagram avatar image" onerror="this.parentElement.style.display = &quot;none&quot;;"></div><div data-show-username="false" data-show-full-name="false" class="ti-profile-details"><div class="ti-name"><div class="ti-username">megavisionotica</div></div><div class="ti-sub"><span data-timestamp="2025-08-04 14:00:59" class="ti-date">04 Agosto 2025</span></div></div><div class="ti-platform"></div></div><div class="ti-post-meta"><div class="ti-post-meta-actions"><div class="ti-post-view-btn"><a href="https://www.instagram.com/p/DM74hfbRU6B/" target="_blank" rel="nofollow">Ver</a></div></div></div><div class="ti-post-text" data-initial-height="78">🕶️ ESTILO QUE IMPÕE PRESENÇA!
 Chegaram as novas armações De Lucca Solar Masculino, exclusivas das Óticas Mega Vision ⚫🔥
 
